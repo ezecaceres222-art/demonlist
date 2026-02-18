@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>DemonList Geometry Dash</title>
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: white;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1{
+        background: #111;
+        padding: 20px;
+        margin: 0;
+        font-size: 40px;
+        letter-spacing: 2px;
+    }
+
+    table{
+        width: 90%;
+        margin: 30px auto;
+        border-collapse: collapse;
+        background: rgba(0,0,0,0.6);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    th, td{
+        padding: 12px;
+        border-bottom: 1px solid #444;
+    }
+
+    th{
+        background: #ff3c00;
+    }
+
+    tr:hover{
+        background: rgba(255,255,255,0.1);
+    }
+
+    button{
+        padding: 8px 12px;
+        margin: 5px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .add-btn{
+        background: #00ff88;
+    }
+
+    .delete-btn{
+        background: #ff3c3c;
+        color: white;
+    }
+
+    input{
+        padding: 8px;
+        margin: 5px;
+        border-radius: 5px;
+        border: none;
+    }
+
+    .form-container{
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<h1>🔥 DEMONLIST GEOMETRY DASH 🔥</h1>
+
+<div class="form-container">
+    <input type="text" id="name" placeholder="Nombre del nivel">
+    <input type="text" id="creator" placeholder="Creador">
+    <input type="text" id="difficulty" placeholder="Dificultad">
+    <button class="add-btn" onclick="addLevel()">Agregar Nivel</button>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Nivel</th>
+            <th>Creador</th>
+            <th>Dificultad</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody id="list">
+    </tbody>
+</table>
+
+<script>
+let levels = [];
+
+function addLevel(){
+    const name = document.getElementById("name").value;
+    const creator = document.getElementById("creator").value;
+    const difficulty = document.getElementById("difficulty").value;
+
+    if(name === "" || creator === "" || difficulty === ""){
+        alert("Completa todos los campos");
+        return;
+    }
+
+    levels.push({name, creator, difficulty});
+    document.getElementById("name").value = "";
+    document.getElementById("creator").value = "";
+    document.getElementById("difficulty").value = "";
+    renderList();
+}
+
+function deleteLevel(index){
+    levels.splice(index, 1);
+    renderList();
+}
+
+function renderList(){
+    const list = document.getElementById("list");
+    list.innerHTML = "";
+
+    levels.forEach((level, index) => {
+        list.innerHTML += `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${level.name}</td>
+                <td>${level.creator}</td>
+                <td>${level.difficulty}</td>
+                <td><button class="delete-btn" onclick="deleteLevel(${index})">Eliminar</button></td>
+            </tr>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>
+º
